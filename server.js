@@ -175,13 +175,42 @@ app.get('/', (req, res) => {
 
 // API endpoint for JSON response
 app.get('/api', (req, res) => {
+  const word = "fdsafdsaf";
+  const analysis = {
+    reversed: '',
+    charCounts: {},
+    vowels: 0,
+    consonants: 0
+  };
+
+  // Reverse the word and count characters
+  for (let i = 0; i < word.length; i++) {
+    const char = word[i].toLowerCase();
+
+    // Build reversed string
+    analysis.reversed = char + analysis.reversed;
+
+    // Count each character occurrence
+    analysis.charCounts[char] = (analysis.charCounts[char] || 0) + 1;
+
+    // Count vowels vs consonants
+    if (['a', 'e', 'i', 'o', 'u'].includes(char)) {
+      analysis.vowels++;
+    } else {
+      analysis.consonants++;
+    }
+  }
+
+  console.log("Word analysis:", analysis);
+
   res.json({
     message: 'Hello from Kubernetes Test App!',
     hostname: os.hostname(),
     platform: os.platform(),
     nodeVersion: process.version,
     timestamp: new Date().toISOString(),
-    uptime: process.uptime()
+    uptime: process.uptime(),
+    wordAnalysis: analysis
   });
 });
 
